@@ -25,6 +25,8 @@
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/react": "~19.2.2",
+    "eslint": "^8.57.1",
+    "eslint-config-expo": "^56.0.4",
     "jest": "^30.4.2",
     "jest-expo": "~56.0.4",
     "typescript": "~6.0.3"
@@ -35,7 +37,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "test": "jest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint app src --max-warnings 0"
   },
   "private": true
 }

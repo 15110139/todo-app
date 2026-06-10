@@ -22,7 +22,7 @@ export type Task = {
 export type CreateTaskInput = {
   title: string;
   category?: TaskCategory;
-  subtasks?: Array<{ title: string }>;
+  subtasks?: { title: string }[];
   scheduledStart?: string;
   scheduledEnd?: string;
   dueDate?: string;
