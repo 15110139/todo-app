@@ -1,0 +1,49 @@
+import { InMemoryTaskRepository } from '../InMemoryTaskRepository';
+import { DEMO_CALENDAR_DATE } from '@/src/data/seedTasks';
+
+describe('InMemoryTaskRepository', () => {
+  it('listTasks returns seed tasks', async () => {
+    const repo = new InMemoryTaskRepository();
+    const tasks = await repo.listTasks();
+    expect(tasks.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('getTask returns task by id', async () => {
+    const repo = new InMemoryTaskRepository();
+    const tasks = await repo.listTasks();
+    const first = tasks[0];
+    const found = await repo.getTask(first.id);
+    expect(found?.id).toBe(first.id);
+  });
+
+  it('getTask returns null for unknown id', async () => {
+    const repo = new InMemoryTaskRepository();
+    const found = await repo.getTask('does-not-exist');
+    expect(found).toBeNull();
+  });
+
+  it('createTask appends to in-memory list', async () => {
+    const repo = new InMemoryTaskRepository();
+    const before = (await repo.listTasks()).length;
+    const created = await repo.createTask({ title: 'New task' });
+    const after = await repo.listTasks();
+    expect(after.length).toBe(before + 1);
+    expect(created.title).toBe('New task');
+  });
+
+  it('listTasks returns same instance data after tab-switch simulation', async () => {
+    const repo = new InMemoryTaskRepository();
+    const first = await repo.listTasks();
+    const second = await repo.listTasks();
+    expect(first).toBe(second);
+  });
+
+  it('scheduled tasks include demo calendar date', async () => {
+    const repo = new InMemoryTaskRepository();
+    const tasks = await repo.listTasks();
+    const onDemoDay = tasks.some(
+      (t) => t.scheduledStart?.startsWith(DEMO_CALENDAR_DATE)
+    );
+    expect(onDemoDay).toBe(true);
+  });
+});
