@@ -1,31 +1,25 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { selectIsHydrated, selectTaskCount, useTaskStore } from '@/src/stores/taskStore';
+import { formatTodayLabel } from '@/src/utils/formatToday';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+export default function HomeScreen() {
+  const taskCount = useTaskStore(selectTaskCount);
+  const isHydrated = useTaskStore(selectIsHydrated);
 
-export default function TabOneScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
+    <View style={styles.container} accessibilityLabel="Home screen">
+      <Text style={styles.heading}>Today</Text>
+      <Text style={styles.subheading}>{formatTodayLabel()}</Text>
+      <Text style={styles.meta}>
+        {isHydrated ? `${taskCount} tasks loaded` : 'Loading…'}
+      </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
-  },
+  container: { flex: 1, padding: 24, paddingTop: 60 },
+  heading: { fontSize: 28, fontWeight: '700' },
+  subheading: { fontSize: 16, color: '#666', marginTop: 4 },
+  meta: { fontSize: 14, marginTop: 16 },
 });

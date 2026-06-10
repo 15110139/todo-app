@@ -5,6 +5,9 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
+import { RepositoryProvider } from '@/src/providers/RepositoryProvider';
+import { useTaskRepository } from '@/src/hooks/useTaskRepository';
+import { useTaskStore } from '@/src/stores/taskStore';
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -12,19 +15,30 @@ export {
 } from 'expo-router';
 
 export const unstable_settings = {
-  // Ensure that reloading on `/modal` keeps a back button present.
   initialRouteName: '(tabs)',
 };
 
-// Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
+
+const StoreHydrator = ({ children }: { children: React.ReactNode }) => {
+  const repository = useTaskRepository();
+  const hydrate = useTaskStore((s) => s.hydrate);
+  const isHydrated = useTaskStore((s) => s.isHydrated);
+
+  useEffect(() => {
+    if (!isHydrated) {
+      void hydrate(repository);
+    }
+  }, [hydrate, isHydrated, repository]);
+
+  return <>{children}</>;
+};
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
   });
 
-  // Expo Router uses Error Boundaries to catch errors in the navigation tree.
   useEffect(() => {
     if (error) throw error;
   }, [error]);
@@ -39,7 +53,13 @@ export default function RootLayout() {
     return null;
   }
 
-  return <RootLayoutNav />;
+  return (
+    <RepositoryProvider>
+      <StoreHydrator>
+        <RootLayoutNav />
+      </StoreHydrator>
+    </RepositoryProvider>
+  );
 }
 
 function RootLayoutNav() {
@@ -49,7 +69,6 @@ function RootLayoutNav() {
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
       </Stack>
     </ThemeProvider>
   );
