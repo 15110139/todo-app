@@ -48,6 +48,7 @@ export const createSeedTasks = (): Task[] => {
       id: 'seed-other-1',
       title: 'Buy groceries',
       completed: false,
+      dueDate: base,
       subtasks: [
         { id: 'seed-other-1-s1', title: 'Milk', completed: false },
         { id: 'seed-other-1-s2', title: 'Eggs', completed: false },

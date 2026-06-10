@@ -1,0 +1,6 @@
+# VIS-01 — Home visual regression
+appId: ${APP_ID}
+---
+- launchApp
+- assertVisible: 'Today'
+- assertVisible: 'Morning meditation'

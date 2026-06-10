@@ -38,6 +38,44 @@ describe('InMemoryTaskRepository', () => {
     expect(first).toBe(second);
   });
 
+  it('createTask rejects blank title', async () => {
+    const repo = new InMemoryTaskRepository();
+    await expect(repo.createTask({ title: '   ' })).rejects.toThrow(
+      'Title is required'
+    );
+  });
+
+  it('createTask drops empty subtask titles', async () => {
+    const repo = new InMemoryTaskRepository();
+    const created = await repo.createTask({
+      title: 'With subtasks',
+      subtasks: [{ title: 'Real' }, { title: '   ' }],
+    });
+    expect(created.subtasks).toHaveLength(1);
+    expect(created.subtasks[0].title).toBe('Real');
+  });
+
+  it('createTask persists schedule fields', async () => {
+    const repo = new InMemoryTaskRepository([]);
+    const created = await repo.createTask({
+      title: 'Scheduled task',
+      scheduledStart: '2024-12-26T09:00:00.000Z',
+      scheduledEnd: '2024-12-26T10:00:00.000Z',
+    });
+
+    expect(created.scheduledStart).toBe('2024-12-26T09:00:00.000Z');
+    expect(created.scheduledEnd).toBe('2024-12-26T10:00:00.000Z');
+  });
+
+  it('deleteTask removes task from list', async () => {
+    const repo = new InMemoryTaskRepository([]);
+    const created = await repo.createTask({ title: 'Temporary' });
+
+    await repo.deleteTask(created.id);
+
+    expect(await repo.getTask(created.id)).toBeNull();
+  });
+
   it('scheduled tasks include demo calendar date', async () => {
     const repo = new InMemoryTaskRepository();
     const tasks = await repo.listTasks();

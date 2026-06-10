@@ -27,18 +27,26 @@ export class InMemoryTaskRepository implements TaskRepository {
   }
 
   async createTask(input: CreateTaskInput): Promise<Task> {
+    const title = input.title.trim();
+    if (!title) {
+      throw new Error('Title is required');
+    }
+
     const now = new Date().toISOString();
     const task: Task = {
       id: newId(),
-      title: input.title.trim(),
+      title,
       completed: false,
       category: input.category,
       dueDate: input.dueDate,
-      subtasks: (input.subtasks ?? []).map((s, i) => ({
-        id: `${newId()}-sub-${i}`,
-        title: s.title.trim(),
-        completed: false,
-      })),
+      subtasks: (input.subtasks ?? [])
+        .map((s) => ({ title: s.title.trim() }))
+        .filter((s) => s.title.length > 0)
+        .map((s, i) => ({
+          id: `${newId()}-sub-${i}`,
+          title: s.title,
+          completed: false,
+        })),
       scheduledStart: input.scheduledStart,
       scheduledEnd: input.scheduledEnd,
       createdAt: now,
@@ -54,9 +62,14 @@ export class InMemoryTaskRepository implements TaskRepository {
       throw new Error(`Task not found: ${id}`);
     }
     const current = this.tasks[index];
+    if (input.title !== undefined && !input.title.trim()) {
+      throw new Error('Title is required');
+    }
+
     const updated: Task = {
       ...current,
       ...input,
+      title: input.title !== undefined ? input.title.trim() : current.title,
       category:
         input.category === null
           ? undefined

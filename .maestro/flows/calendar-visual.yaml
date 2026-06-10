@@ -1,0 +1,8 @@
+# VIS-02 — Calendar visual regression
+# Set EXPO_PUBLIC_VISUAL_DEMO_DATE=2024-12-26 when running against demo seed data.
+appId: ${APP_ID}
+---
+- launchApp
+- tapOn: 'Calendar'
+- assertVisible: 'Morning meditation'
+- assertVisible: 'Team standup'

@@ -9,31 +9,89 @@ todo-app/
 ├─ app/
 │  ├─ (tabs)/
 │  │  ├─ _layout.tsx
-│  │  ├─ index.tsx          # Home placeholder
-│  │  └─ calendar.tsx       # Calendar placeholder
-│  ├─ _layout.tsx           # Root: RepositoryProvider + store hydrate
+│  │  ├─ index.tsx          # Home list + filters
+│  │  └─ calendar.tsx       # Calendar tab
+│  ├─ create.tsx              # Create task modal
+│  ├─ task/
+│  │  └─ [id].tsx           # Task detail
+│  ├─ sign-in.tsx           # Bearer token sign-in (R2)
+│  ├─ _layout.tsx           # Root: RepositoryProvider + AuthProvider + hydrate
 │  ├─ +html.tsx
 │  └─ +not-found.tsx
 ├─ src/
+│  ├─ api/
+│  │  ├─ client.ts
+│  │  ├─ types.ts
+│  │  └─ __tests__/client.test.ts
+│  ├─ auth/
+│  │  ├─ constants.ts
+│  │  ├─ tokenStorage.ts
+│  │  ├─ unauthorized.ts
+│  │  └─ __tests__/tokenStorage.test.ts
+│  ├─ config/
+│  │  ├─ api.ts
+│  │  ├─ calendar.ts
+│  │  └─ __tests__/api.test.ts
+│  ├─ components/
+│  │  ├─ calendar/
+│  │  │  ├─ CalendarEmptyState.tsx
+│  │  │  ├─ DateStrip.tsx
+│  │  │  ├─ ScheduleBlock.tsx
+│  │  │  └─ Timeline.tsx
+│  │  ├─ create/
+│  │  │  ├─ CategoryPills.tsx
+│  │  │  ├─ CreateTaskForm.tsx
+│  │  │  ├─ ScheduleFields.tsx
+│  │  │  └─ SubtaskFields.tsx
+│  │  ├─ detail/
+│  │  │  └─ TaskDetailForm.tsx
+│  │  ├─ common/
+│  │  │  └─ ApiErrorBanner.tsx
+│  │  └─ home/
+│  │     ├─ CategoryFilterGrid.tsx
+│  │     ├─ HomeEmptyState.tsx
+│  │     ├─ HomeFab.tsx
+│  │     ├─ HomeHeader.tsx
+│  │     ├─ TaskList.tsx
+│  │     └─ TaskRow.tsx
 │  ├─ data/
 │  │  ├─ seedTasks.ts
 │  │  └─ __tests__/seedTasks.test.ts
 │  ├─ hooks/
-│  │  └─ useTaskRepository.ts
+│  │  ├─ useCreateTask.ts
+│  │  ├─ useDeleteTask.ts
+│  │  ├─ useHomeTaskActions.ts
+│  │  ├─ useOptimisticTasks.ts
+│  │  ├─ useTaskRepository.ts
+│  │  └─ useUpdateTask.ts
 │  ├─ providers/
+│  │  ├─ AuthProvider.tsx
 │  │  └─ RepositoryProvider.tsx
 │  ├─ repositories/
 │  │  ├─ TaskRepository.ts
+│  │  ├─ ApiTaskRepository.ts
 │  │  ├─ InMemoryTaskRepository.ts
-│  │  └─ __tests__/InMemoryTaskRepository.test.ts
+│  │  ├─ createTaskRepository.ts
+│  │  └─ __tests__/
 │  ├─ stores/
+│  │  ├─ authStore.ts
 │  │  ├─ taskStore.ts
-│  │  └─ __tests__/taskStore.test.ts
+│  │  ├─ uiStore.ts
+│  │  └─ __tests__/
 │  ├─ types/
 │  │  ├─ task.ts
 │  │  └─ __tests__/task.test.ts
 │  └─ utils/
-│     └─ formatToday.ts
+│     ├─ formatDueDate.ts
+│     ├─ formatToday.ts
+│     ├─ homeFilters.ts
+│     ├─ scheduleLayout.ts
+│     ├─ scheduleValidation.ts
+│     ├─ taskValidation.ts
+│     └─ __tests__/
+├─ .maestro/flows/
+│  ├─ calendar-visual.yaml
+│  └─ home-visual.yaml
 ├─ assets/
 ├─ docs/
 │  ├─ prd/
@@ -65,6 +123,7 @@ todo-app/
 │  │  └─ 010-r4-schedule-on-create.md
 │  └─ qa/
 │     └─ test-cases.md
+├─ .env.example
 ├─ .eslintrc.js
 ├─ babel.config.js
 ├─ jest.config.js
