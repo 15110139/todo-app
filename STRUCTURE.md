@@ -6,6 +6,8 @@
 
 ```text
 todo-app/
+├─ .github/
+│  └─ PULL_REQUEST_TEMPLATE.md
 ├─ app/
 │  ├─ (tabs)/
 │  │  ├─ _layout.tsx
